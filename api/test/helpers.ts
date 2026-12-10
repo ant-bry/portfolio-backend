@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto';
 import type { Express } from 'express';
 import request from 'supertest';
 import { createApp } from '../src/app';
@@ -6,7 +7,7 @@ import { connectDatabase, type DatabaseConnection } from '../src/db/client';
 import { seedIfEmpty } from '../src/db/seed';
 import { createLogger } from '../src/logger';
 
-export const ADMIN_PASSWORD = 'test-password-123';
+export const ADMIN_PASSWORD = randomBytes(12).toString('hex');
 
 export interface TestContext {
   app: Express;
@@ -24,7 +25,7 @@ export async function createTestApp({
     NODE_ENV: 'test',
     PGLITE_DATA_DIR: 'memory://',
     ADMIN_PASSWORD,
-    JWT_SECRET: 'test-secret-that-is-long-enough-for-hs256',
+    JWT_SECRET: randomBytes(32).toString('hex'),
     ...env,
   });
   const database = await connectDatabase(config.database);

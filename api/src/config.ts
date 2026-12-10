@@ -1,8 +1,8 @@
+import { randomBytes } from 'node:crypto';
 import path from 'node:path';
 import { z } from 'zod';
 
 const DEV_ADMIN_PASSWORD = 'admin';
-const DEV_JWT_SECRET = 'development-only-secret-do-not-use-in-production';
 
 const envSchema = z
   .object({
@@ -111,7 +111,9 @@ export function loadConfig(source: NodeJS.ProcessEnv = process.env): Config {
     },
     auth: {
       adminPassword: env.ADMIN_PASSWORD ?? DEV_ADMIN_PASSWORD,
-      jwtSecret: env.JWT_SECRET ?? DEV_JWT_SECRET,
+      // Without JWT_SECRET (development only — production requires it), sessions are signed
+      // with a random key per process, so a restart signs you out.
+      jwtSecret: env.JWT_SECRET ?? randomBytes(32).toString('hex'),
       sessionTtlSeconds: Math.round(env.SESSION_TTL_HOURS * 3600),
     },
     corsOrigins,

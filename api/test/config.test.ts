@@ -28,7 +28,7 @@ describe('loadConfig', () => {
     const config = loadConfig({
       NODE_ENV: 'production',
       DATABASE_URL: 'postgres://db/portfolio',
-      ADMIN_PASSWORD: 'a-long-admin-password',
+      ADMIN_PASSWORD: 'x'.repeat(12),
       JWT_SECRET: 'x'.repeat(32),
       CORS_ORIGINS: 'https://a.dev, https://b.dev',
       TRUST_PROXY: '1',

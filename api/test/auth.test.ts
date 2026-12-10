@@ -1,6 +1,6 @@
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { createTestApp, login, type TestContext } from './helpers';
+import { ADMIN_PASSWORD, createTestApp, login, type TestContext } from './helpers';
 
 describe('authentication', () => {
   let ctx: TestContext;
@@ -22,9 +22,7 @@ describe('authentication', () => {
   });
 
   it('sets an httpOnly, SameSite=Strict cookie on success', async () => {
-    const res = await request(ctx.app)
-      .post('/api/auth/login')
-      .send({ password: 'test-password-123' });
+    const res = await request(ctx.app).post('/api/auth/login').send({ password: ADMIN_PASSWORD });
     expect(res.status).toBe(200);
     expect(res.body.authenticated).toBe(true);
     expect(typeof res.body.token).toBe('string');
@@ -49,7 +47,7 @@ describe('authentication', () => {
   it('accepts the token as a Bearer header for API clients', async () => {
     const { body } = await request(ctx.app)
       .post('/api/auth/login')
-      .send({ password: 'test-password-123' });
+      .send({ password: ADMIN_PASSWORD });
     const res = await request(ctx.app)
       .post('/api/stats')
       .set('Authorization', `Bearer ${body.token}`)
