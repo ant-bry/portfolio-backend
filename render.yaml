@@ -1,0 +1,40 @@
+# Render Blueprint: one free web service built from the Dockerfile. The API
+# serves the dashboard too, and Render terminates HTTPS, so docker-compose.yml
+# and Caddy aren't used here. The database is a free Neon Postgres (Render's
+# own free Postgres expires after 30 days). Setup steps: README → "Deploying
+# for free".
+
+services:
+  - type: web
+    name: portfolio-backend
+    runtime: docker
+    plan: free
+    # Create the Neon database in the matching region (AWS US West 2 / Oregon).
+    region: oregon
+    branch: main
+    dockerfilePath: ./Dockerfile
+    # Deploy only after the GitHub Actions CI run for the commit passes.
+    autoDeployTrigger: checksPass
+    # Render keeps requesting this path while the service is up.
+    # /api/health queries Postgres, which would keep Neon's compute awake around
+    # the clock and burn through the free plan's monthly compute hours; the
+    # dashboard shell at / answers without touching the database.
+    healthCheckPath: /
+    envVars:
+      # Neon connection string, ending in ?sslmode=verify-full. Asked for when
+      # the Blueprint is created.
+      - key: DATABASE_URL
+        sync: false
+      # Dashboard sign-in password, 12+ characters. Asked for when the Blueprint
+      # is created.
+      - key: ADMIN_PASSWORD
+        sync: false
+      # Render generates a random 256-bit secret once.
+      - key: JWT_SECRET
+        generateValue: true
+      # Render's proxy sits in front of the app and terminates HTTPS.
+      - key: TRUST_PROXY
+        value: '1'
+      # Or list your site's origins: https://yourname.dev,https://www.yourname.dev
+      - key: CORS_ORIGINS
+        value: '*'

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+
+# Local PGlite database used in development
+.data/
+
+# Secrets — only the .example files are committed
+.env
+.env.*
+!.env.example
+
+*.log
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json

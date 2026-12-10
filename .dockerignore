@@ -1,0 +1,16 @@
+**/node_modules
+**/dist
+**/.data
+**/coverage
+**/*.log
+.env
+.env.*
+.git
+.github
+.idea
+.vscode
+.DS_Store
+Dockerfile
+docker-compose.yml
+Caddyfile
+README.md

@@ -1,0 +1,65 @@
+# Try the API from your editor (VS Code "REST Client" or JetBrains HTTP Client).
+# Start the API first: npm run dev
+
+@base = http://localhost:3000/api
+
+### Health
+GET {{base}}/health
+
+### Everything the site renders, in one response
+GET {{base}}/portfolio
+
+### Profile
+GET {{base}}/profile
+
+### A collection: socials | stats | skill-groups | projects | experience
+GET {{base}}/projects
+
+### One item
+GET {{base}}/projects/1
+
+### Sign in — copy "token" from the response into @token below
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "password": "admin" }
+
+###
+@token = paste-token-here
+
+### Create a project
+POST {{base}}/projects
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "New app",
+  "subtitle": "iOS · Android",
+  "summary": "What it does and why it matters.",
+  "tags": ["Flutter", "Bloc"],
+  "liveUrl": "https://example.com",
+  "featured": false,
+  "accent": "#5B6CFF"
+}
+
+### Replace a project
+PUT {{base}}/projects/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Northwind Field",
+  "summary": "Updated summary.",
+  "tags": ["Flutter"]
+}
+
+### Reorder (every id, in the new order)
+PUT {{base}}/stats/order
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "ids": [4, 3, 2, 1] }
+
+### Delete
+DELETE {{base}}/projects/7
+Authorization: Bearer {{token}}

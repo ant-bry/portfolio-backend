@@ -1,0 +1,11 @@
+# Caddy gets and renews the HTTPS certificate for $DOMAIN automatically.
+# The domain's DNS A/AAAA record must point at this server, and ports 80 and
+# 443 must be open.
+#
+# No domain yet? Set DOMAIN=:80 in .env to serve plain HTTP on the server's IP
+# (fine for a first test — sign-in cookies are then sent without the Secure flag).
+
+{$DOMAIN} {
+	encode zstd gzip
+	reverse_proxy app:3000
+}
