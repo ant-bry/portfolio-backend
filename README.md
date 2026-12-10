@@ -40,6 +40,11 @@ Flutter app's `portfolio_config.dart`. Delete that folder to start over.
 
 To use your own settings locally, copy `api/.env.example` to `api/.env`.
 
+**Neon:** this repo is linked to a Neon project (`neon.ts`; the link itself is in the gitignored
+`.neon` file). `neon init` or `neon env pull` writes the branch's `DATABASE_URL` to `.env.local`,
+also gitignored. When that file exists, `npm run dev` uses Neon instead of PGlite. Values in
+`api/.env` still take precedence, and deleting `.env.local` switches back to PGlite.
+
 ## Project layout
 
 ```
